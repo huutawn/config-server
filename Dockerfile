@@ -15,7 +15,12 @@ RUN mvn dependency:resolve -DskipTests -q
 COPY src ./src
 
 # Build native image
-RUN mvn -Pnative native:compile -DskipTests
+# Disable Eureka and cloud discovery during AOT processing (no network in Docker build)
+RUN mvn -Pnative native:compile -DskipTests -e \
+  -Dspring-boot.aot.jvmArguments="\
+  -Deureka.client.enabled=false \
+  -Dspring.cloud.discovery.enabled=false \
+  -Dspring.cloud.config.enabled=false"
 
 # ============================================
 # Stage 2: Minimal runtime image
