@@ -1,0 +1,6 @@
+# target/ (removed to allow COPY from host)
+.idea/
+.git/
+*.iml
+.mvn/wrapper/maven-wrapper.jar
+.env

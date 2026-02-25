@@ -1,0 +1,36 @@
+# Campaigns Service Configuration
+# This file contains all configuration for campaigns-service
+# Loaded by Config Server
+
+jwt:
+  public-key: |
+    -----BEGIN PUBLIC KEY-----
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlOXpVw0DectY9hNiMLdg
+    3mzBcOHlhY2VTBB6WunJg+C0kzxdBj/fNjOZVsbV6miu9sBI2VlZMlA7Jd3RvvtK
+    0WKdWh5fDUKhMmgQogHpCjCKRd4acfBNJBO7EHoAQmjT8v96Xa6VmowjBdsUldbt
+    40n+r55DJLQsvLJE64ietlgB9rCEyXdkPU2xioWMFusKk8xikF+kryXSeA2KdoG7
+    SqliHEuuDbI+Lve4t2nWs7SFsvQru/Y1wdw4qDG03UKXWPZ+x/fxYlnwnj4/XZfT
+    Rs2QAKidfyTRXkV41PfZQwXYKEPU5sBK6/2K1BPeX7VEB+ts8XkqEx3LCu+/GUjU
+    MwIDAQAB
+    -----END PUBLIC KEY-----
+
+spring:
+  data:
+    mongodb:
+      database: campaigns_db
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_HOST:localhost}:${KAFKA_PORT:9092}
+
+feign:
+  client:
+    config:
+      identity-service:
+        url: http://${GATEWAY_HOST:localhost}:${GATEWAY_PORT:8080}
+
+kafka:
+  topics:
+    contract-sign-request: contract-sign-request
+    donation-events: donation-events

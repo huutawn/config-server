@@ -1,0 +1,50 @@
+# Identity Service Configuration
+# This file contains all configuration for identity-service
+# Loaded by Config Server
+
+jwt:
+  private-key: ${PRIVATE_KEY}
+  public-key: |
+    -----BEGIN PUBLIC KEY-----
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlOXpVw0DectY9hNiMLdg
+    3mzBcOHlhY2VTBB6WunJg+C0kzxdBj/fNjOZVsbV6miu9sBI2VlZMlA7Jd3RvvtK
+    0WKdWh5fDUKhMmgQogHpCjCKRd4acfBNJBO7EHoAQmjT8v96Xa6VmowjBdsUldbt
+    40n+r55DJLQsvLJE64ietlgB9rCEyXdkPU2xioWMFusKk8xikF+kryXSeA2KdoG7
+    SqliHEuuDbI+Lve4t2nWs7SFsvQru/Y1wdw4qDG03UKXWPZ+x/fxYlnwnj4/XZfT
+    Rs2QAKidfyTRXkV41PfZQwXYKEPU5sBK6/2K1BPeX7VEB+ts8XkqEx3LCu+/GUjU
+    MwIDAQAB
+    -----END PUBLIC KEY-----
+  valid-duration: 7200 # in hours
+  refreshable-duration: 72000 # in hours
+
+minio:
+  endpoint: http://${MINIO_HOST:localhost}:${MINIO_PORT:9000}
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: identity-images
+  max-file-size: 10485760 # 10MB in bytes
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_HOST:localhost}:${KAFKA_PORT:9092}
+    consumer:
+      group-id: identity-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+kafka:
+  topics:
+    kyc-verification: kyc-verification
+    kyc-result: kyc-result
+
+feign:
+  client:
+    config:
+      file-service:
+        url: http://${FILE_SERVICE_HOST:localhost}:${FILE_SERVICE_PORT:8083}
